@@ -1,0 +1,27 @@
+    @font-face {
+        font-family: 'Gelasio';
+        font-style: normal;
+        font-weight: 400;
+        src: url('../fonts/downloadme.woff2') format('woff2');
+    }
+
+    @font-face {
+    	font-family: 'GhostMomy';
+    	src: url('../fonts/Ghost\ Momy.woff2') format('woff2');
+    	font-style: normal;
+    	font-weight: 400;
+    }
+
+    @font-face {
+    	font-family: 'PatrickHand';
+    	src: url('../fonts/PatrickHand-Regular.woff2');
+    	font-style: normal;
+    	font-weight: 400;
+    }
+
+    @font-face {
+    	font-family: 'IndieFlower';
+    	src: url('../fonts/IndieFlower-Regular.woff2');
+    	font-style: normal;
+    	font-weight: 400;
+    }
