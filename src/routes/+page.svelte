@@ -5,13 +5,13 @@
     import type { Action } from 'svelte/action'
     import Aboutme from '#lib/components/Aboutme.svelte'
     import Project from '#lib/components/Project.svelte'
-    import Cobtact from '#lib/components/Contact.svelte'
+    import Contact from '#lib/components/Contact.svelte'
     import DocumentStack from '#lib/components/DocumentStack.svelte'
     import Button from '#lib/components/ui/button/button.svelte'
     import ExsB1 from '#lib/assets/images/Portraits/ExsB1.png?enhanced'
     import ExsB2 from '#lib/assets/images/Portraits/ExsB2.png?enhanced'
     import ExsB3 from '#lib/assets/images/Portraits/ExsB3.png?enhanced'
-	import Contact from '#lib/components/Contact.svelte';
+    import ExsB4 from '#lib/assets/images/Portraits/ExsB4.png?enhanced'
 
     const items = [
       {
@@ -20,7 +20,7 @@
         image : ExsB2,
         component : Aboutme,
         question : 'Perkenalkan nama kamu? (aboutme)',
-        dialog : 'Halo! Kenalin, saya Rizki Zulkarnaen. Saya lulusan Teknik Informatika yang sekarang fokus di Frontend Development dan Software Engineering. Sehari-hari saya membangun aplikasi web yang cepat, responsif, dan rapi—mulai dari tampilan antarmukanya sampai integrasi ke backend.'
+        dialog : 'Halo!, saya <span class = "font-bold"> Rizki Zulkarnaen </span>. seorang Fullstack Development dan Software Engineering Saya fokus merancang antarmuka web yang interaktif dan rapi, dengan pengalaman mengerjakan berbagai proyek web secara freelance.'
       },
       {
         id: 2,
@@ -33,7 +33,7 @@
       {
         id : 3,
         value : 'C',
-        image : ExsB3,
+        image : ExsB4,
         component : Contact,
         question : 'Contact',
         dialog : 'hallo'
@@ -42,7 +42,7 @@
         id : 4,
         value : 'D',
         image : ExsB1,
-        dialog : 'hallo apa yang mau kamu tanyakan mengenai saya?'
+        dialog : 'hallo ada yang mau kamu tanyakan mengenai saya?'
       }
     ];
 
@@ -206,7 +206,7 @@
                             {#if item.id < 4}
                                 <Button
                                     variant="ghost"
-                                    class="h-auto justify-start whitespace-normal py-1.5 text-left lg:text-xl sm:text-sm font-[PatrickHand]"
+                                    class="h-auto justify-start whitespace-normal text-left lg:text-lg sm:text-sm font-[PatrickHand]"
                                     onclick={() => selectItem(item.value)}
                                     aria-pressed={isActive}
                                 >
@@ -223,7 +223,7 @@
             {#each visibleItems as item (item.id)}
                 <div class="relative z-10 min-h-24 w-full rounded-md bg-background p-1 shadow-[4px_5px_0_rgba(10,10,10,0.16)]">
                     <div class="relative z-10 min-h-24 w-full rounded-md border-2 border-gray-950 bg-background p-4">
-                        <div use:typewriter={item.dialog} class="leading-relaxed **:inline font-[PatrickHand]">
+                        <div use:typewriter={item.dialog} class="leading-relaxed **:inline font-[PatrickHand] text-lg">
                             {@html item.dialog}
                         </div>
                     </div>
