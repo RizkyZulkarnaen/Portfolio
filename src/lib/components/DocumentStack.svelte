@@ -193,13 +193,6 @@
 		class="relative z-10 min-h-120 rounded-sm bg-white p-1 shadow-[6px_7px_0_rgba(10,10,10,0.18)] will-change-transform sm:min-h-135 lg:min-h-150"
 		{@attach attachStackHover}
 	>
-		<!-- Selotip kertas di bagian atas dokumen -->
-		<div
-			aria-hidden="true"
-			class="pointer-events-none absolute -top-3.5 left-1/2 z-20 h-6 w-24 -translate-x-1/2 -rotate-2 border-2 border-neutral-950 bg-white"
-			style="background-image: repeating-linear-gradient(-45deg, transparent, transparent 3px, rgba(10,10,10,0.2) 3px, rgba(10,10,10,0.2) 4.5px);"
-		></div>
-
 		<div class="relative flex min-h-118 flex-col rounded-sm border-2 border-neutral-950 bg-white p-6 sm:min-h-133 sm:p-8 lg:min-h-148 lg:p-10">
 			{#if displayedShowCover}
 				<PortfolioCover />
