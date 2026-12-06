@@ -35,8 +35,9 @@
         value : 'C',
         image : ExsB4,
         component : Contact,
-        question : 'Contact',
-        dialog : 'hallo'
+        question : 'Bagaimana cara menghubungimu? (Contact)',
+        dialog : 'Mau ngobrol soal proyek, kolaborasi, atau sekadar bertanya? Silakan isi <span class="font-bold">formulir pesan</span> di samping, atau sapa saya langsung lewat <span class="font-bold">email</span> dan media sosial di atas.'
+
       },
       {
         id : 4,
