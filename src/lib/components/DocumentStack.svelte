@@ -16,9 +16,7 @@
 	let sheetEl = $state<HTMLDivElement | null>(null);
 	let backSheet1El = $state<HTMLDivElement | null>(null);
 	let backSheet2El = $state<HTMLDivElement | null>(null);
-	let backSheet3El = $state<HTMLDivElement | null>(null);
 
-	// Gunakan untrack() untuk mengambil nilai awal prop tanpa memicu warning Svelte 5
 	let displayedComponent = $state<Component | undefined>(untrack(() => activeComponent));
 	let displayedShowCover = $state(untrack(() => showCover));
 	let lastHandledKey = untrack(() => activeKey);
@@ -31,22 +29,15 @@
 		if (backSheet1El) {
 			animate(
 				backSheet1El,
-				{ x: [0, 8, 0], rotate: [-2.5, -1, -2.5] },
-				{ type: 'spring', stiffness: 300, damping: 18 }
+				{ x: [0, 5, 0], rotate: [-0.6, 0, -0.6] },
+				{ type: 'spring', stiffness: 320, damping: 22 }
 			);
 		}
 		if (backSheet2El) {
 			animate(
 				backSheet2El,
-				{ x: [0, 5, 0], rotate: [3, 4.2, 3] },
-				{ type: 'spring', stiffness: 260, damping: 20 }
-			);
-		}
-		if (backSheet3El) {
-			animate(
-				backSheet3El,
-				{ y: [0, 3, 0], rotate: [-1.2, -0.5, -1.2] },
-				{ type: 'spring', stiffness: 240, damping: 22 }
+				{ x: [0, 3, 0], rotate: [0.7, 1.2, 0.7] },
+				{ type: 'spring', stiffness: 280, damping: 24 }
 			);
 		}
 	}
@@ -59,15 +50,15 @@
 			if (isTransitioning) return;
 			animate(
 				el,
-				{ y: -4, rotate: -0.6 },
-				{ type: 'spring', stiffness: 320, damping: 22 }
+				{ y: -4 },
+				{ type: 'spring', stiffness: 340, damping: 24 }
 			);
 			return () => {
 				if (isTransitioning) return;
 				animate(
 					el,
-					{ y: 0, rotate: 0 },
-					{ type: 'spring', stiffness: 280, damping: 24 }
+					{ y: 0 },
+					{ type: 'spring', stiffness: 300, damping: 26 }
 				);
 			};
 		});
@@ -100,17 +91,15 @@
 		gsap.killTweensOf(sheetEl);
 		animateBackStackNudge();
 
-		// 1. Geser kertas dokumen aktif ke arah kanan (GSAP)
 		gsap.to(sheetEl, {
-			x: 220,
-			y: -14,
-			rotation: 9,
+			x: 200,
+			y: -10,
+			rotation: 6,
 			opacity: 0,
-			scale: 0.96,
-			duration: 0.36,
+			force3D: false,
+			duration: 0.34,
 			ease: 'power3.in',
 			onComplete: async () => {
-				// Setelah Portfolio digeser, pastikan tidak pernah muncul lagi
 				if (displayedShowCover) {
 					displayedShowCover = false;
 					onCoverDismissed?.();
@@ -126,24 +115,23 @@
 					return;
 				}
 
-				// 2. Kertas dokumen baru turun/masuk ke posisi paling atas tumpukan
 				gsap.fromTo(
 					sheetEl,
 					{
-						x: -24,
-						y: -16,
-						rotation: -2.5,
-						opacity: 0,
-						scale: 0.97
+						x: -20,
+						y: -12,
+						rotation: -1.5,
+						opacity: 0
 					},
 					{
 						x: 0,
 						y: 0,
 						rotation: 0,
 						opacity: 1,
-						scale: 1,
-						duration: 0.44,
+						force3D: false,
+						duration: 0.42,
 						ease: 'power3.out',
+						clearProps: 'transform',
 						onComplete: () => {
 							isTransitioning = false;
 						}
@@ -155,42 +143,32 @@
 </script>
 
 <div class="relative mx-auto w-full max-w-xl py-4 select-none lg:max-w-2xl">
-	<!-- Lapisan Kertas Belakang 3 (Paling Bawah) -->
-	<div
-		bind:this={backSheet3El}
-		aria-hidden="true"
-		class="pointer-events-none absolute inset-x-3 top-6 bottom-2 -rotate-1 rounded-sm bg-white p-1 shadow-[5px_6px_0_rgba(10,10,10,0.1)]"
-	>
-		<div class="h-full w-full rounded-sm border-2 border-neutral-950/60 bg-white"></div>
-	</div>
-
-	<!-- Lapisan Kertas Belakang 2 -->
+	<!-- Lapisan Kertas Belakang 2 (Shadow lembut) -->
 	<div
 		bind:this={backSheet2El}
 		aria-hidden="true"
-		class="pointer-events-none absolute inset-x-2 top-5 bottom-3 rotate-3 rounded-sm bg-white p-1 shadow-[5px_6px_0_rgba(10,10,10,0.12)]"
+		class="pointer-events-none absolute inset-x-0 top-4 bottom-4 rounded-sm bg-white p-1 shadow-[0_6px_16px_-4px_rgba(0,0,0,0.28)] transition-transform duration-300 {displayedShowCover
+			? 'translate-x-3 translate-y-3 rotate-0'
+			: 'translate-x-2.5 translate-y-2.5 rotate-[0.7deg]'}"
 	>
-		<div class="h-full w-full rounded-sm border-2 border-neutral-950/75 bg-white">
-			<div class="mt-10 space-y-4 px-8 opacity-25">
-				<div class="h-0.5 w-1/3 rounded-full bg-neutral-950"></div>
-				<div class="h-0.5 w-2/3 rounded-full bg-neutral-950"></div>
-			</div>
-		</div>
+		<div class="h-full w-full rounded-sm border-2 border-neutral-950/70 bg-white"></div>
 	</div>
 
-	<!-- Lapisan Kertas Belakang 1 -->
+	<!-- Lapisan Kertas Belakang 1 (Shadow lembut) -->
 	<div
 		bind:this={backSheet1El}
 		aria-hidden="true"
-		class="pointer-events-none absolute inset-x-1 top-4 bottom-4 -rotate-2 rounded-sm bg-white p-1 shadow-[5px_6px_0_rgba(10,10,10,0.14)]"
+		class="pointer-events-none absolute inset-x-0 top-4 bottom-4 rounded-sm bg-white p-1 shadow-[0_8px_18px_-4px_rgba(0,0,0,0.32)] transition-transform duration-300 {displayedShowCover
+			? 'translate-x-1.5 translate-y-1.5 rotate-0'
+			: 'translate-x-1.5 translate-y-1.5 rotate-[-0.6deg]'}"
 	>
 		<div class="h-full w-full rounded-sm border-2 border-neutral-950/85 bg-white"></div>
 	</div>
 
-	<!-- Kertas Paling Atas (Aktif) -->
+	<!-- Kertas Paling Atas (Aktif — Soft Diffused Shadow) -->
 	<div
 		bind:this={sheetEl}
-		class="relative z-10 min-h-120 rounded-sm bg-white p-1 shadow-[6px_7px_0_rgba(10,10,10,0.18)] will-change-transform sm:min-h-135 lg:min-h-150"
+		class="relative z-10 min-h-120 rounded-sm bg-white p-1 shadow-[0_12px_28px_-6px_rgba(0,0,0,0.38)] sm:min-h-135 lg:min-h-150"
 		{@attach attachStackHover}
 	>
 		<div class="relative flex min-h-118 flex-col rounded-sm border-2 border-neutral-950 bg-white p-6 sm:min-h-133 sm:p-8 lg:min-h-148 lg:p-10">

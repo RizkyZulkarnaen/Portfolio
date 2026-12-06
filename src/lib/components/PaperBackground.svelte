@@ -32,7 +32,7 @@
 	}
 
 	const PAPER_THEMES: { id: PaperTheme; label: string }[] = [
-		// { id: 'white', label: 'Ink Paper' },
+	//	{ id: 'white', label: 'Ink Paper' },
 		{ id: 'grid', label: 'Sketch Grid' },
 		{ id: 'lined', label: 'Notebook Ink' }
 	];
