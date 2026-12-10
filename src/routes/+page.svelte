@@ -19,24 +19,24 @@
         value: 'A',
         image : ExsB2,
         component : Aboutme,
-        question : 'Perkenalkan nama kamu? (aboutme)',
-        dialog : 'Halo!, saya <span class = "font-bold"> Rizki Zulkarnaen </span>. seorang Fullstack Development dan Software Engineering Saya fokus merancang antarmuka web yang interaktif dan rapi, dengan pengalaman mengerjakan berbagai proyek web secara freelance.'
+        question : 'Perkenalkan nama kamu?',
+        dialog : 'Halo!, saya <span class = "font-bold"> Rizki Zulkarnaen </span>. seorang Fullstack Development dan Software Engineering Saya fokus merancang antarmuka web yang interaktif dan rapi, dengan pengalaman mengerjakan berbagai project web secara freelance.'
       },
       {
         id: 2,
         value: 'B',
         image : ExsB3,
         component : Project,
-        question : 'apa saja project yang sedang kamu buat?',
-        dialog : 'Saya pernah mengerjakan suatu <p class= "text-2xl text-red-500">project perdangan</p> yang berjudul hallo'
+        question : 'Apa saja project yang pernah kamu buat?',
+        dialog : ''
       },
       {
         id : 3,
         value : 'C',
         image : ExsB4,
         component : Contact,
-        question : 'Bagaimana cara menghubungimu? (Contact)',
-        dialog : 'Mau ngobrol soal proyek, kolaborasi, atau sekadar bertanya? Silakan isi <span class="font-bold">formulir pesan</span> di samping, atau sapa saya langsung lewat <span class="font-bold">email</span> dan media sosial di atas.'
+        question : 'Cara menghubungimu?',
+        dialog : 'Mau ngobrol soal project, kolaborasi, atau sekadar bertanya? Silakan isi <span class="font-bold">formulir pesan</span> di samping, atau sapa saya langsung lewat <span class="font-bold">email</span> dan media sosial di atas.'
 
       },
       {
