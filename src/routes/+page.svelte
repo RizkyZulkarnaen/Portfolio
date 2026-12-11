@@ -20,15 +20,15 @@
         image : ExsB2,
         component : Aboutme,
         question : 'Perkenalkan nama kamu?',
-        dialog : 'Halo!, saya <span class = "font-bold"> Rizki Zulkarnaen </span>. seorang Fullstack Development dan Software Engineering Saya fokus merancang antarmuka web yang interaktif dan rapi, dengan pengalaman mengerjakan berbagai project web secara freelance.'
+        dialog : 'Halo! Saya <span class="inline-block! -rotate-1 border border-zinc-900 bg-white px-1.5 font-mono text-[0.72em] font-bold tracking-wide shadow-[2px_2px_0px_#18181b]">Rizki Zulkarnaen</span> — <span class="p-1 border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700">Fullstack Developer</span> <span class="p-1 border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700">Software Engineer</span>. Fokus merancang antarmuka web yang <span class="bg-zinc-900 px-1 text-white">interaktif</span>, bersih, dan terstruktur, dengan pengalaman mengerjakan berbagai project web secara freelance.'
       },
       {
         id: 2,
         value: 'B',
         image : ExsB3,
         component : Project,
-        question : 'Apa saja project yang pernah kamu buat?',
-        dialog : ''
+        question : 'Project apa saja yang pernah kamu kerjakan?',
+        dialog : 'Tentu — ini <span class="bg-zinc-900 px-1 text-white">kumpulan proyek</span> yang pernah saya kembangkan. <span class="inline-block! border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700 shadow-[1px_1px_0px_#18181b]">Klik</span> untuk membuka detail lengkapnya, atau <span class="inline-block! border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700 shadow-[1px_1px_0px_#18181b]">Geser</span> untuk berpindah kartu.'
       },
       {
         id : 3,
@@ -36,7 +36,7 @@
         image : ExsB4,
         component : Contact,
         question : 'Cara menghubungimu?',
-        dialog : 'Mau ngobrol soal project, kolaborasi, atau sekadar bertanya? Silakan isi <span class="font-bold">formulir pesan</span> di samping, atau sapa saya langsung lewat <span class="font-bold">email</span> dan media sosial di atas.'
+        dialog : 'Mau ngobrol soal project, kolaborasi, atau sekadar bertanya? Isi <span class="bg-zinc-900 px-1 text-white">formulir pesan</span> di samping, atau sapa saya lewat <span class="inline-block! border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700 shadow-[1px_1px_0px_#18181b]">Email</span> <span class="inline-block! border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700 shadow-[1px_1px_0px_#18181b]">GitHub</span> <span class="inline-block! border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700 shadow-[1px_1px_0px_#18181b]">LinkedIn</span> di atas. Saya balas dalam <span class="inline-block! -rotate-1 border border-zinc-900 bg-white px-1.5 font-mono text-[0.7em] font-bold tracking-wide shadow-[2px_2px_0px_#18181b]">1x24 jam</span>.'
 
       },
       {

@@ -2,7 +2,9 @@
 	import { onMount, tick } from 'svelte';
 	import gsap from 'gsap';
 	import * as Dialog from '#lib/components/ui/dialog/index.js';
-	import Image01 from '#lib/assets/images/PW1.png';
+	import type { Picture } from '@sveltejs/enhanced-img';
+	import ImageDiagnosa from '#lib/assets/images/P-Diagnosa.png?enhanced';
+	import ImageANRP from '#lib/assets/images/P-ANRP.png?enhanced'
 
 	interface ProjectItem {
 		id: string;
@@ -13,7 +15,7 @@
 		description: string;
 		githubUrl: string;
 		tags: string[];
-		image?: string;
+		image?: Picture;
 	}
 
 	interface Props {
@@ -26,34 +28,36 @@
 		{
 			id: 'diagnosa',
 			name: 'Diagnosa Diabetes',
-			role: 'Fullstack',
+			role: 'Fullstack — WEB',
 			year: '2024',
 			createdAt: 'Dibuat Maret 2024',
-			image: Image01,
+			image: ImageDiagnosa,
 			description:
 				'Aplikasi berbasis website untuk diagnosa penyakit diabetes menggunakan metode fuzzy logic.',
-			githubUrl: '',
+			githubUrl: 'https://github.com/RizkyZulkarnaen/Fuzzy-logic',
 			tags: ['PHP', 'MVC', 'MySQL', 'TailwindCSS']
 		},
 		{
 			id: 'anrp',
 			name: 'Plate ANRP',
-			role: 'Fulls — Sistem',
-			year: '2025',
+			role: 'Software — Desktop',
+			year: '2023',
 			createdAt: 'Dibuat Agustus 2023',
+			image: ImageANRP,
 			description:
-				'',
+				'Sistem deteksi dan ekstrasi text pada plat nomor kendaraan menggunakan metode efficientdet-lite dan tesseract-OCR ',
 			githubUrl: '',
-			tags: ['Python', 'TensorFlow', 'Numpy']
+			tags: ['Python', 'TensorFlow', 'Numpy', 'GTK3']
 		},
 		{
-			id: '',
-			name: '',
-			role: 'Fullstack — ',
+			id: 'keuangan-yayasan',
+			name: 'Sistem Keuangan Yayasan',
+			role: 'Fullstack — WEB',
 			year: '2024',
 			createdAt: 'Dibuat',
+			image: undefined,
 			description:
-				'',
+				'Sistem manajemen keuangan berbasis website untuk yayasan pendidikan SD sampai SMA, mencakup pencatatan transaksi, laporan keuangan, dan perhitungan neraca secara otomatis',
 			githubUrl: '',
 			tags: ['Django', 'Tailwind CSS', 'Node.js', 'Python']
 		},
@@ -406,7 +410,7 @@
 {#snippet photoMedia(item: ProjectItem, index: number, heightClass: string)}
 	<div class="relative w-full overflow-hidden border border-zinc-900 bg-zinc-100 {heightClass}">
 		{#if item.image}
-			<img
+			<enhanced:img
 				src={item.image}
 				alt={`Foto proyek ${item.name}`}
 				draggable="false"
@@ -627,7 +631,7 @@
 							bind:this={modalCardInnerEl}
 							class="relative h-full w-full [transform-style:preserve-3d]"
 						>
-							<!-- SISI DEPAN FOTO (Tanpa Selotip) -->
+							<!-- SISI DEPAN CARD -->
 							<div
 								aria-hidden={isShowingBack}
 								class="absolute inset-0 flex flex-col rounded-sm border-2 border-zinc-900 bg-white p-3.5 pb-4 shadow-[0_20px_45px_-10px_rgba(0,0,0,0.65)] [backface-visibility:hidden] sm:pb-5 {isShowingBack
@@ -663,7 +667,7 @@
 								</div>
 							</div>
 
-							<!-- SISI BELAKANG FOTO (DETAIL PROYEK) -->
+							<!-- SISI BELAKANG CARD (DETAIL PROYEK) -->
 							<div
 								aria-hidden={!isShowingBack}
 								class="absolute inset-0 flex [transform:rotateY(180deg)] flex-col justify-between rounded-sm border-2 border-zinc-900 bg-zinc-50 p-4 shadow-[0_20px_45px_-10px_rgba(0,0,0,0.65)] [backface-visibility:hidden] sm:p-5 {isShowingBack
@@ -705,33 +709,34 @@
 										</div>
 									</div>
 								</div>
-
-								<div class="border-t border-dashed border-zinc-300 pt-3">
-									<a
-										href={selectedProject.githubUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="flex w-full items-center justify-center gap-2 rounded-sm border border-zinc-900 bg-zinc-900 px-3 py-2 font-mono text-xs font-semibold tracking-wider text-white shadow-[2px_2px_0px_#71717a] transition-colors hover:bg-zinc-800"
-									>
-										<svg
-											width="14"
-											height="14"
-											class="block h-3.5 w-3.5 shrink-0"
-											viewBox="0 0 24 24"
-											fill="none"
-											stroke="currentColor"
-											stroke-width="2"
-											stroke-linecap="round"
-											stroke-linejoin="round"
-										>
-											<path
-												d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
-											/>
-											<path d="M9 18c-4.51 2-5-2-7-2" />
-										</svg>
-										Lihat Repositori GitHub →
-									</a>
-								</div>
+								{#if selectedProject.githubUrl}
+    								<div class="border-t border-dashed border-zinc-300 pt-3">
+    									<a
+    										href={selectedProject.githubUrl}
+    										target="_blank"
+    										rel="noopener noreferrer"
+    										class="flex w-full items-center justify-center gap-2 rounded-sm border border-zinc-900 bg-zinc-900 px-3 py-2 font-mono text-xs font-semibold tracking-wider text-white shadow-[2px_2px_0px_#71717a] transition-colors hover:bg-zinc-800"
+    									>
+    										<svg
+    											width="14"
+    											height="14"
+    											class="block h-3.5 w-3.5 shrink-0"
+    											viewBox="0 0 24 24"
+    											fill="none"
+    											stroke="currentColor"
+    											stroke-width="2"
+    											stroke-linecap="round"
+    											stroke-linejoin="round"
+    										>
+    											<path
+    												d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+    											/>
+    											<path d="M9 18c-4.51 2-5-2-7-2" />
+    										</svg>
+    										Lihat Repositori GitHub →
+    									</a>
+    								</div>
+								{/if}
 							</div>
 						</div>
 					</div>
