@@ -63,7 +63,7 @@
 		},
 	];
 
-	let { projects = DEFAULT_PROJECTS, sectionNumber = '02', totalSections = '04' }: Props = $props();
+	let { projects = DEFAULT_PROJECTS, sectionNumber = '02', totalSections = '03' }: Props = $props();
 
 	let containerEl = $state<HTMLDivElement>();
 	let modalCardInnerEl = $state<HTMLDivElement>();
@@ -124,13 +124,13 @@
 
 	function getSleeveClasses(offset: number) {
 		if (offset === 0) {
-			return 'z-30 translate-x-0 translate-y-0 rotate-0 scale-100 opacity-100 shadow-[0_14px_28px_-6px_rgba(0,0,0,0.22)]';
+			return 'z-30 translate-x-0 translate-y-0 rotate-0 scale-100 opacity-100 shadow-[4px_5px_0_rgba(10,10,10,0.18)]';
 		}
 		if (offset === -1) {
-			return 'z-20 -translate-x-[54px] min-[400px]:-translate-x-[68px] sm:-translate-x-[104px] lg:-translate-x-[116px] translate-y-1.5 -rotate-[2.5deg] scale-[0.85] opacity-90 shadow-[0_8px_18px_-6px_rgba(0,0,0,0.14)]';
+			return 'z-20 -translate-x-[54px] min-[400px]:-translate-x-[68px] sm:-translate-x-[104px] lg:-translate-x-[116px] translate-y-1.5 -rotate-[2.5deg] scale-[0.85] opacity-90 shadow-[3px_4px_0_rgba(10,10,10,0.12)]';
 		}
 		if (offset === 1) {
-			return 'z-20 translate-x-[54px] min-[400px]:translate-x-[68px] sm:translate-x-[104px] lg:translate-x-[116px] translate-y-1.5 rotate-[2.5deg] scale-[0.85] opacity-90 shadow-[0_8px_18px_-6px_rgba(0,0,0,0.14)]';
+			return 'z-20 translate-x-[54px] min-[400px]:translate-x-[68px] sm:translate-x-[104px] lg:translate-x-[116px] translate-y-1.5 rotate-[2.5deg] scale-[0.85] opacity-90 shadow-[3px_4px_0_rgba(10,10,10,0.12)]';
 		}
 		return 'z-10 translate-x-0 translate-y-2 rotate-0 scale-[0.76] opacity-0 pointer-events-none';
 	}
@@ -418,31 +418,11 @@
 				loading="lazy"
 			/>
 		{:else}
-			<div class="flex h-full w-full flex-col bg-white p-2 sm:p-2.5">
-				<div class="flex items-center gap-1 border-b border-zinc-300 pb-1">
-					<span class="h-1.5 w-1.5 rounded-full border border-zinc-900"></span>
-					<span class="h-1.5 w-1.5 rounded-full border border-zinc-900"></span>
-					<span class="h-1.5 w-1.5 rounded-full border border-zinc-900"></span>
-					<span class="ml-1 h-1 flex-1 bg-zinc-200"></span>
-				</div>
-				<div class="mt-1.5 flex flex-1 gap-1.5 sm:mt-2 sm:gap-2">
-					<div class="flex w-1/3 flex-col justify-end gap-1 sm:gap-1.5">
-						<span class="h-1.5 w-full bg-zinc-900"></span>
-						<span class="h-1.5 w-4/5 bg-zinc-400"></span>
-						<span class="h-1.5 w-3/5 bg-zinc-300"></span>
-					</div>
-					<div
-						class="relative flex-1 overflow-hidden border border-zinc-300 bg-[repeating-linear-gradient(45deg,#e4e4e7_0_1px,transparent_1px_6px)]"
-					>
-						{#if index % 2 === 0}
-							<span class="absolute bottom-1.5 left-1.5 h-3.5 w-3/4 border border-zinc-900 bg-white sm:bottom-2 sm:left-2 sm:h-4"
-							></span>
-						{:else}
-							<span class="absolute top-1.5 right-1.5 h-3.5 w-1/2 border border-zinc-900 bg-white sm:top-2 sm:right-2 sm:h-4"
-							></span>
-						{/if}
-					</div>
-				</div>
+			<div class="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-white px-2 text-center">
+				<span class="font-mono text-[9px] tracking-widest text-zinc-400 uppercase">
+					Foto belum tersedia
+				</span>
+				<span class="font-mono text-[8px] text-zinc-400">{item.name}</span>
 			</div>
 		{/if}
 		<span
@@ -530,26 +510,6 @@
 						? 'transition-none'
 						: 'transition-all duration-350 ease-out'} {getSleeveClasses(offset)}"
 				>
-					<!-- Drafting Crop-Marks pada Kartu Utama -->
-					{#if isCenter}
-						<span
-							aria-hidden="true"
-							class="pointer-events-none absolute -top-1.5 -left-1.5 h-2.5 w-2.5 border-t-2 border-l-2 border-zinc-900"
-						></span>
-						<span
-							aria-hidden="true"
-							class="pointer-events-none absolute -top-1.5 -right-1.5 h-2.5 w-2.5 border-t-2 border-r-2 border-zinc-900"
-						></span>
-						<span
-							aria-hidden="true"
-							class="pointer-events-none absolute -bottom-1.5 -left-1.5 h-2.5 w-2.5 border-b-2 border-l-2 border-zinc-900"
-						></span>
-						<span
-							aria-hidden="true"
-							class="pointer-events-none absolute -bottom-1.5 -right-1.5 h-2.5 w-2.5 border-b-2 border-r-2 border-zinc-900"
-						></span>
-					{/if}
-
 					<!-- Header Foto -->
 					<div class="mb-1.5 flex items-baseline justify-between gap-1 px-0.5 sm:mb-2 sm:gap-1.5">
 						<h2 class="truncate text-xs font-extrabold tracking-tight text-zinc-900 min-[400px]:text-sm sm:text-base">
@@ -570,8 +530,8 @@
 						<div
 							class="mt-1 flex items-center justify-between border-t border-dashed border-zinc-300 pt-1 font-mono text-[8px] text-zinc-500 sm:mt-1.5 sm:text-[9px]"
 						>
-							<span>Klik foto</span>
-							<span>⇄ Geser</span>
+							<span>Geser untuk berpindah</span>
+							<span>Klik untuk detail</span>
 						</div>
 					</div>
 				</div>
@@ -597,7 +557,7 @@
 		class="flex shrink-0 items-center justify-between border-t border-dashed border-zinc-300 pt-2 font-mono text-[11px] text-zinc-500"
 	>
 		<span>Total: {projects.length} Proyek</span>
-		<span>{sectionNumber} / 03</span>
+		<span>{sectionNumber} / {totalSections}</span>
 	</div>
 </div>
 
@@ -634,7 +594,7 @@
 							<!-- SISI DEPAN CARD -->
 							<div
 								aria-hidden={isShowingBack}
-								class="absolute inset-0 flex flex-col rounded-sm border-2 border-zinc-900 bg-white p-3.5 pb-4 shadow-[0_20px_45px_-10px_rgba(0,0,0,0.65)] [backface-visibility:hidden] sm:pb-5 {isShowingBack
+								class="absolute inset-0 flex flex-col rounded-sm border-2 border-zinc-900 bg-white p-3.5 pb-4 shadow-[5px_6px_0_rgba(10,10,10,0.18)] [backface-visibility:hidden] sm:pb-5 {isShowingBack
 									? 'pointer-events-none'
 									: 'pointer-events-auto'}"
 							>
@@ -662,7 +622,7 @@
 										class="flex items-center justify-between border-t border-dashed border-zinc-300 pt-2 font-mono text-[10px] text-zinc-500 sm:pt-2.5"
 									>
 										<span>DEPAN FOTO</span>
-										<span>↻ Geser untuk balik & putar</span>
+										<span>Geser untuk memutar</span>
 									</div>
 								</div>
 							</div>
@@ -670,7 +630,7 @@
 							<!-- SISI BELAKANG CARD (DETAIL PROYEK) -->
 							<div
 								aria-hidden={!isShowingBack}
-								class="absolute inset-0 flex [transform:rotateY(180deg)] flex-col justify-between rounded-sm border-2 border-zinc-900 bg-zinc-50 p-4 shadow-[0_20px_45px_-10px_rgba(0,0,0,0.65)] [backface-visibility:hidden] sm:p-5 {isShowingBack
+								class="absolute inset-0 flex [transform:rotateY(180deg)] flex-col justify-between rounded-sm border-2 border-zinc-900 bg-zinc-50 p-4 shadow-[5px_6px_0_rgba(10,10,10,0.18)] [backface-visibility:hidden] sm:p-5 {isShowingBack
 									? 'pointer-events-auto'
 									: 'pointer-events-none'}"
 							>
@@ -690,7 +650,7 @@
 										</p>
 									</div>
 
-									<p class="mt-3 border-l-2 border-zinc-900 pl-3 text-xs leading-relaxed text-zinc-700 sm:mt-3.5 sm:text-sm">
+									<p class="mt-3 text-xs leading-relaxed text-zinc-700 sm:mt-3.5 sm:text-sm">
 										{selectedProject.description}
 									</p>
 
@@ -733,7 +693,7 @@
     											/>
     											<path d="M9 18c-4.51 2-5-2-7-2" />
     										</svg>
-    										Lihat Repositori GitHub →
+										Lihat Repositori GitHub
     									</a>
     								</div>
 								{/if}
@@ -742,11 +702,10 @@
 					</div>
 
 					<div
-						class="mt-3 flex items-center gap-3 rounded-sm border border-zinc-700 bg-zinc-900/90 px-3 py-1.5 font-mono text-[11px] text-zinc-200 sm:mt-4"
+						class="mt-3 flex items-center gap-3 border-t border-dashed border-zinc-300 pt-2 font-mono text-[10px] text-zinc-500 sm:mt-4"
 					>
-						<span>ROTASI: {normalizedAngle}°</span>
-						<span class="text-zinc-500">|</span>
-						<span class="text-zinc-400">Geser bebas 60° · 180° · 360°</span>
+						<span>Rotasi {normalizedAngle}°</span>
+						<span class="text-zinc-400">Geser untuk memutar · klik untuk balik</span>
 					</div>
 				</div>
 			{/if}
