@@ -4,29 +4,81 @@
   import imageProfile from '#lib/assets/images/Portraits/Potrait.gif'
 
   let { avatarUrl = imageProfile }: { avatarUrl?: string } = $props();
-  let containerEl: HTMLDivElement | undefined;
+  let containerEl = $state<HTMLDivElement>();
 
-  const skills = [
-    'HTML', 'CSS', 'JavaScript', 'Svelte', 'Vue', 'Tailwind CSS', 'GSAP',
-    'Python', 'FastAPI', 'Django', 'Node.js', 'LUA', 'PostgreSQL', 'MySQL'
+  const skillGroups = [
+    {
+      label: 'Antarmuka',
+      items: ['HTML', 'CSS', 'JavaScript', 'Svelte', 'Vue', 'Tailwind CSS', 'GSAP']
+    },
+    {
+      label: 'Backend & API',
+      items: ['Python', 'FastAPI', 'Django', 'Node.js', 'LUA']
+    },
+    {
+      label: 'Basis Data',
+      items: ['PostgreSQL', 'MySQL']
+    }
   ];
 
   onMount(() => {
     if (!containerEl) return;
 
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const paths = containerEl.querySelectorAll<SVGPathElement>('.ink-stroke');
+    const groups = containerEl.querySelectorAll<HTMLElement>('.skill-group');
+    const labels = containerEl.querySelectorAll<HTMLElement>('.skill-label');
+    const chips = containerEl.querySelectorAll<HTMLElement>('.skill-chip');
+
+    if (reduced) {
+      paths.forEach((path) => gsap.set(path, { strokeDashoffset: 0 }));
+      return;
+    }
+
     const ctx = gsap.context(() => {
-      const paths = containerEl!.querySelectorAll<SVGPathElement>('.ink-stroke');
       paths.forEach((path) => {
         const len = path.getTotalLength();
         gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
       });
 
-      gsap.to(paths, {
+      // Sembunyikan label & chip sebelum animasi agar tidak berkedip saat mount
+      gsap.set(labels, { opacity: 0, x: -6 });
+      gsap.set(chips, { opacity: 0, y: 8 });
+
+      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+
+      tl.to(paths, {
         strokeDashoffset: 0,
         duration: 0.75,
         stagger: 0.2,
-        ease: 'power2.out',
         delay: 0.15
+      });
+
+      // Tiap grup skill muncul berurutan, chip di dalamnya menyusul
+      groups.forEach((group, groupIndex) => {
+        const label = group.querySelector<HTMLElement>('.skill-label');
+        const groupChips = group.querySelectorAll<HTMLElement>('.skill-chip');
+        const at = 0.55 + groupIndex * 0.14;
+
+        if (label) {
+          tl.to(
+            label,
+            { opacity: 1, x: 0, duration: 0.35, clearProps: 'transform,opacity' },
+            at
+          );
+        }
+
+        tl.to(
+          groupChips,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.34,
+            stagger: 0.04,
+            clearProps: 'transform,opacity'
+          },
+          at + 0.06
+        );
       });
     }, containerEl);
 
@@ -111,11 +163,11 @@
     <!-- Bagian Skills dengan Coretan Panah Organik -->
     <div class="mt-7">
       <div class="flex items-center gap-2">
-        <span class="font-mono text-xs font-bold uppercase tracking-wider text-zinc-900">
+        <h2 class="text-sm font-bold tracking-tight text-zinc-900">
           Tools & Tech Stack
-        </span>
+        </h2>
         <!-- Panah Tinta Melengkung -->
-        <svg class="h-5 w-10 overflow-visible" viewBox="0 0 42 20" fill="none">
+        <svg class="h-5 w-10 overflow-visible" viewBox="0 0 42 20" fill="none" aria-hidden="true">
           <path
             class="ink-stroke"
             d="M2 12C14 5 26 6 36 14M36 14L30 15M36 14L35 8"
@@ -127,11 +179,20 @@
         </svg>
       </div>
 
-      <div class="mt-3 flex flex-wrap gap-1.5">
-        {#each skills as skill}
-          <span class="rounded-sm border border-zinc-800 bg-white px-2.5 py-0.5 text-xs font-medium text-zinc-800 transition-transform hover:-translate-y-0.5">
-            {skill}
-          </span>
+      <div class="mt-3 space-y-2.5">
+        {#each skillGroups as group}
+          <div class="skill-group flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+            <span class="skill-label shrink-0 font-mono text-[10px] tracking-wider text-zinc-500 uppercase sm:w-24">
+              {group.label}
+            </span>
+            <div class="flex flex-wrap gap-1.5">
+              {#each group.items as skill}
+                <span class="skill-chip rounded-sm border border-zinc-800 bg-white px-2 py-0.5 text-[11px] font-medium text-zinc-800">
+                  {skill}
+                </span>
+              {/each}
+            </div>
+          </div>
         {/each}
       </div>
     </div>
@@ -140,6 +201,6 @@
   <!-- Footer Coretan Tipis -->
   <div class="flex items-center justify-between mt-2 border-t border-dashed border-zinc-300 pt-3 font-mono text-[11px] text-zinc-500">
     <span>Status: Terbuka untuk Proyek & Kolaborasi</span>
-    <span>01 / 01</span>
+    <span>01 / 03</span>
   </div>
 </div>
