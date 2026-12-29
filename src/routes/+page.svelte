@@ -20,7 +20,7 @@
         image : ExsB2,
         component : Aboutme,
         question : 'Perkenalkan nama kamu?',
-        dialog : 'Halo! Saya <span class="inline-block! -rotate-1 border border-zinc-900 bg-white px-1.5 font-mono text-[0.72em] font-bold tracking-wide shadow-[2px_2px_0px_#18181b]">Rizki Zulkarnaen</span> — <span class="p-1 border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700">Fullstack Developer</span> <span class="p-1 border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700">Software Engineer</span>. Fokus merancang antarmuka web yang <span class="bg-zinc-900 px-1 text-white">interaktif</span>, bersih, dan terstruktur, dengan pengalaman mengerjakan berbagai project web secara freelance.'
+        dialog : 'Halo! Saya <span class="inline-block! -rotate-1 border border-ink bg-paper-raised px-1.5 py-0.5 font-mono text-[11px] font-bold tracking-wide text-ink">Rizki Zulkarnaen</span> — <span class="inline-block! border border-rule bg-paper-raised px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] uppercase text-ink-soft">Fullstack Developer</span> <span class="inline-block! border border-rule bg-paper-raised px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] uppercase text-ink-soft">Software Engineer</span>. Fokus merancang antarmuka web yang <span class="p-1 bg-violet-accent px-1 text-white">interaktif</span>, bersih, dan terstruktur, dengan pengalaman mengerjakan berbagai project web secara freelance.'
       },
       {
         id: 2,
@@ -28,7 +28,7 @@
         image : ExsB3,
         component : Project,
         question : 'Project apa saja yang pernah kamu kerjakan?',
-        dialog : 'Tentu — ini <span class="bg-zinc-900 px-1 text-white">kumpulan proyek</span> yang pernah saya kembangkan. <span class="inline-block! border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700 shadow-[1px_1px_0px_#18181b]">Klik</span> untuk membuka detail lengkapnya, atau <span class="inline-block! border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700 shadow-[1px_1px_0px_#18181b]">Geser</span> untuk berpindah kartu.'
+        dialog : 'Tentu — ini <span class="p-1 bg-violet-accent px-1 text-white">kumpulan proyek</span> yang pernah saya kembangkan. <span class="inline-block! border border-rule bg-paper-raised px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] uppercase text-ink-soft">Klik</span> untuk membuka detail lengkapnya, atau <span class="inline-block! border border-rule bg-paper-raised px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] uppercase text-ink-soft">Geser</span> untuk berpindah kartu.'
       },
       {
         id : 3,
@@ -36,11 +36,11 @@
         image : ExsB4,
         component : Contact,
         question : 'Cara menghubungimu?',
-        dialog : 'Mau ngobrol soal project, kolaborasi, atau sekadar bertanya? Isi <span class="bg-zinc-900 px-1 text-white">formulir pesan</span> di samping, atau sapa saya lewat <span class="inline-block! border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700 shadow-[1px_1px_0px_#18181b]">Email</span> <span class="inline-block! border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700 shadow-[1px_1px_0px_#18181b]">GitHub</span> <span class="inline-block! border border-zinc-800 bg-white px-1 font-mono text-[0.6em] tracking-wider uppercase text-zinc-700 shadow-[1px_1px_0px_#18181b]">LinkedIn</span> di atas. Saya balas dalam <span class="inline-block! -rotate-1 border border-zinc-900 bg-white px-1.5 font-mono text-[0.7em] font-bold tracking-wide shadow-[2px_2px_0px_#18181b]">1x24 jam</span>.'
+        dialog : 'Mau ngobrol soal project, kolaborasi, atau sekadar bertanya? Isi <span class="p-1 bg-violet-accent px-1 text-white">formulir pesan</span> di samping, atau sapa saya lewat <span class="inline-block! border border-rule bg-paper-raised px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] uppercase text-ink-soft">Email</span> <span class="inline-block! border border-rule bg-paper-raised px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] uppercase text-ink-soft">GitHub</span> <span class="inline-block! border border-rule bg-paper-raised px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] uppercase text-ink-soft">LinkedIn</span> di atas. Saya balas dalam <span class="inline-block! -rotate-1 border border-ink bg-paper-raised px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-ink">1x24 jam</span>.'
 
       },
       {
-        id : 4,
+        id : 0,
         value : 'D',
         image : ExsB1,
         dialog : 'hallo ada yang mau kamu tanyakan mengenai saya?'
@@ -187,7 +187,7 @@
                 <!-- View image karakter -->
                 {#each visibleItems as item (item.id)}
                     <div
-                        class="relative z-0 ml-4 shrink-0 origin-bottom will-change-transform focus-visible:outline-2 focus-visible:outline-neutral-950 sm:-mb-5"
+                        class="relative z-0 ml-4 shrink-0 origin-bottom will-change-transform focus-visible:outline-2 focus-visible:outline-ink sm:-mb-5"
                         {@attach (el) => attachPortraitExpression(el, item.value)}
                     >
                         <div class="origin-bottom will-change-transform" {@attach attachPortraitIdle}>
@@ -200,18 +200,22 @@
                     </div>
                 {/each}
 
-                <div class="mb-3 rounded-sm bg-background p-1 shadow-[4px_5px_0_rgba(10,10,10,0.16)]">
-                    <div class="grid grid-cols-1 gap-1 rounded-sm border-2 border-gray-950 bg-background p-2">
+                <div class="mb-3 rounded-none border border-rule bg-paper-raised p-2">
+                    <div class="grid grid-cols-1 gap-0.5">
                         {#each items as item (item.id)}
                             {@const isActive = selectedValue === item.value}
-                            {#if item.id < 4}
+                            {#if item.id > 0}
                                 <Button
                                     variant="ghost"
-                                    class="h-auto justify-start whitespace-normal text-left lg:text-lg sm:text-sm font-[PatrickHand]"
+                                    class="h-auto justify-start gap-2 whitespace-normal rounded-none px-2 py-1.5 text-left font-mono text-[11px] tracking-[0.06em] uppercase transition-colors {isActive
+                                        ? 'bg-ink text-paper hover:bg-ink hover:text-paper'
+                                        : 'text-ink-soft hover:bg-paper hover:text-ink'}"
                                     onclick={() => selectItem(item.value)}
                                     aria-pressed={isActive}
                                 >
-                                    <span class="w-4 font-[PatrickHand]">{isActive ? '→ ' : ''}</span>
+                                    <span class="w-3 shrink-0 font-mono text-[10px] {isActive ? 'text-violet-accent' : 'text-ink-soft/50'}">
+                                        {String(item.id).padStart(2, '0')}
+                                    </span>
                                     {item.question}
                                 </Button>
                             {/if}
@@ -222,9 +226,13 @@
 
             <!-- bubble text dialog -->
             {#each visibleItems as item (item.id)}
-                <div class="relative z-10 min-h-24 w-full rounded-md bg-background p-1 shadow-[4px_5px_0_rgba(10,10,10,0.16)]">
-                    <div class="relative z-10 min-h-24 w-full rounded-md border-2 border-gray-950 bg-background p-4">
-                        <div use:typewriter={item.dialog} class="leading-relaxed **:inline font-[PatrickHand] text-lg">
+                <div class="relative z-10 min-h-24 w-full rounded-none border border-ink bg-paper-raised">
+                    <div class="flex items-center justify-between border-b border-rule px-4 py-1.5 font-mono text-[10px] tracking-[0.18em] text-ink-soft uppercase">
+                        <span>// Dialog</span>
+                        <span class="text-violet-accent">{String(item.id).padStart(2, '0')} / 03</span>
+                    </div>
+                    <div class="min-h-24 p-4">
+                        <div use:typewriter={item.dialog} class="leading-relaxed **:inline font-mono text-[11px] tracking-[0.06em] text-ink uppercase">
                             {@html item.dialog}
                         </div>
                     </div>

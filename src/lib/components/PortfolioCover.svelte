@@ -35,11 +35,11 @@
 
 <div
 	bind:this={containerEl}
-	class="relative flex h-full flex-1 flex-col justify-between text-zinc-900"
+	class="relative flex h-full flex-1 flex-col justify-between text-ink"
 >
 	<!-- Header Dokumen -->
 	<div
-		class="flex items-center justify-between border-b border-zinc-300 pb-2 font-mono text-[11px] tracking-widest text-zinc-500 select-none"
+		class="flex items-center justify-between border-b border-rule pb-2 font-mono text-[11px] tracking-[0.18em] text-ink-soft uppercase select-none"
 	>
 		<span>BERKAS // 00</span>
 		<span>DOKUMEN PORTOFOLIO</span>
@@ -47,34 +47,36 @@
 
 	<!-- Halaman Judul -->
 	<div class="cover-block my-auto py-10 text-center">
-		<p class="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">
+		<p class="flex items-center justify-center gap-2 font-mono text-[10px] tracking-[0.18em] text-violet-accent uppercase">
+			<span class="h-px w-6 bg-violet-accent"></span>
 			Catatan Kerja &amp; Arsip Proyek
+			<span class="h-px w-6 bg-violet-accent"></span>
 		</p>
 
-		<h1 class="mt-3 text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl">
-			Portfolio
+		<h1 class="mt-3 text-5xl font-black tracking-[-0.04em] text-ink sm:text-6xl">
+			Portfolio<span class="text-violet-accent">.</span>
 		</h1>
 
-		<p class="mx-auto mt-5 max-w-xs text-sm leading-relaxed text-zinc-700">
+		<p class="mx-auto mt-5 max-w-xs text-sm leading-relaxed text-ink-soft">
 			Dokumen ini merangkum profil, proyek terpilih, dan jalur kontak dalam satu berkas.
 		</p>
 	</div>
 
 	<!-- Keterangan Dokumen -->
 	<dl
-		class="cover-block flex flex-wrap items-baseline justify-center gap-x-8 gap-y-1 border-t border-dashed border-zinc-300 pt-3 font-mono text-[11px] select-none"
+		class="cover-block flex flex-wrap items-baseline justify-center gap-x-8 gap-y-1 border-t border-dashed border-rule pt-3 font-mono text-[10px] tracking-[0.12em] select-none"
 	>
 		{#each meta as row}
 			<div class="flex items-baseline gap-2">
-				<dt class="tracking-widest text-zinc-500 uppercase">{row.label}</dt>
-				<dd class="text-zinc-800">{row.value}</dd>
+				<dt class="text-ink-soft uppercase">{row.label}</dt>
+				<dd class="text-ink">{row.value}</dd>
 			</div>
 		{/each}
 	</dl>
 
 	<!-- Footer Dokumen -->
 	<div
-		class="mt-3 flex items-center justify-between border-t border-dashed border-zinc-300 pt-3 font-mono text-[11px] text-zinc-500 select-none"
+		class="mt-3 flex items-center justify-between border-t border-dashed border-rule pt-3 font-mono text-[10px] tracking-[0.12em] text-ink-soft uppercase select-none"
 	>
 		<span>Pilih pertanyaan untuk membuka dokumen terkait.</span>
 		<span>00 / 03</span>

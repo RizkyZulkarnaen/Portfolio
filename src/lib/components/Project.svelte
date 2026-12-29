@@ -124,13 +124,13 @@
 
 	function getSleeveClasses(offset: number) {
 		if (offset === 0) {
-			return 'z-30 translate-x-0 translate-y-0 rotate-0 scale-100 opacity-100 shadow-[4px_5px_0_rgba(10,10,10,0.18)]';
+			return 'z-30 translate-x-0 translate-y-0 rotate-0 scale-100 opacity-100 shadow-[3px_4px_0_rgba(20,20,20,0.14)]';
 		}
 		if (offset === -1) {
-			return 'z-20 -translate-x-[54px] min-[400px]:-translate-x-[68px] sm:-translate-x-[104px] lg:-translate-x-[116px] translate-y-1.5 -rotate-[2.5deg] scale-[0.85] opacity-90 shadow-[3px_4px_0_rgba(10,10,10,0.12)]';
+			return 'z-20 -translate-x-[54px] min-[400px]:-translate-x-[68px] sm:-translate-x-[104px] lg:-translate-x-[116px] translate-y-1.5 -rotate-[2.5deg] scale-[0.85] opacity-90 shadow-[2px_3px_0_rgba(20,20,20,0.10)]';
 		}
 		if (offset === 1) {
-			return 'z-20 translate-x-[54px] min-[400px]:translate-x-[68px] sm:translate-x-[104px] lg:translate-x-[116px] translate-y-1.5 rotate-[2.5deg] scale-[0.85] opacity-90 shadow-[3px_4px_0_rgba(10,10,10,0.12)]';
+			return 'z-20 translate-x-[54px] min-[400px]:translate-x-[68px] sm:translate-x-[104px] lg:translate-x-[116px] translate-y-1.5 rotate-[2.5deg] scale-[0.85] opacity-90 shadow-[2px_3px_0_rgba(20,20,20,0.10)]';
 		}
 		return 'z-10 translate-x-0 translate-y-2 rotate-0 scale-[0.76] opacity-0 pointer-events-none';
 	}
@@ -408,7 +408,7 @@
 </script>
 
 {#snippet photoMedia(item: ProjectItem, index: number, heightClass: string)}
-	<div class="relative w-full overflow-hidden border border-zinc-900 bg-zinc-100 {heightClass}">
+	<div class="relative w-full overflow-hidden border border-ink bg-paper {heightClass}">
 		{#if item.image}
 			<enhanced:img
 				src={item.image}
@@ -418,15 +418,15 @@
 				loading="lazy"
 			/>
 		{:else}
-			<div class="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-white px-2 text-center">
-				<span class="font-mono text-[9px] tracking-widest text-zinc-400 uppercase">
+			<div class="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-paper-raised px-2 text-center">
+				<span class="font-mono text-[9px] tracking-[0.16em] text-ink-soft uppercase">
 					Foto belum tersedia
 				</span>
-				<span class="font-mono text-[8px] text-zinc-400">{item.name}</span>
+				<span class="font-mono text-[8px] text-ink-soft">{item.name}</span>
 			</div>
 		{/if}
 		<span
-			class="absolute right-0 bottom-0 border-t border-l border-zinc-900 bg-white px-1.5 py-0.5 font-mono text-[8px] tracking-wider text-zinc-600"
+			class="absolute right-0 bottom-0 border-t border-l border-ink bg-paper-raised px-1.5 py-0.5 font-mono text-[8px] tracking-[0.14em] text-ink-soft"
 		>
 			FIG. {sectionNumber}.{index + 1}
 		</span>
@@ -435,11 +435,11 @@
 
 <div
 	bind:this={containerEl}
-	class="relative flex h-full w-full flex-col justify-between overflow-hidden p-3.5 text-zinc-900 select-none sm:p-5"
+	class="relative flex h-full w-full flex-col justify-between overflow-hidden p-3.5 text-ink select-none sm:p-5"
 >
 	<!-- Header Dokumen -->
 	<div
-		class="flex shrink-0 items-center justify-between border-b border-zinc-300 pb-2 font-mono text-[11px] tracking-widest text-zinc-500"
+		class="flex shrink-0 items-center justify-between border-b border-rule pb-2 font-mono text-[11px] tracking-[0.18em] text-ink-soft uppercase"
 	>
 		<span>BERKAS // {sectionNumber}</span>
 		<span>DAFTAR PROJECT</span>
@@ -447,13 +447,13 @@
 
 	<!-- Bar Indeks Horizontal Tanpa Judul -->
 	<div class="mt-2 flex shrink-0 items-center justify-between gap-2 sm:mt-2.5">
-		<div class="flex items-center gap-2 font-mono text-[10px] text-zinc-500">
+		<div class="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-ink-soft uppercase">
 			<span>ARSIP PROJECT</span>
 			<svg class="h-3 w-14 overflow-visible" viewBox="0 0 56 10" fill="none">
 				<path
 					class="ink-stroke"
 					d="M2 5H50M50 5L45 2M50 5L45 8"
-					stroke="#18181b"
+					stroke="#7c3aed"
 					stroke-width="1.4"
 					stroke-linecap="round"
 					stroke-linejoin="round"
@@ -461,7 +461,7 @@
 			</svg>
 		</div>
 
-		<span class="font-mono text-[10px] tracking-wider text-zinc-500">
+		<span class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">
 			{String(activeIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
 		</span>
 	</div>
@@ -505,17 +505,17 @@
 					style={isCenter && isDragging
 						? `transform: translate3d(${dragOffsetX * 0.75}px, 0, 0) rotate(${dragOffsetX * 0.03}deg);`
 						: undefined}
-					class="project-photo-card absolute inset-0 flex cursor-grab touch-pan-y flex-col rounded-sm border-[1.5px] border-zinc-900 bg-white p-2 pb-2.5 active:cursor-grabbing sm:p-2.5 sm:pb-3 {isDragging ||
+					class="project-photo-card absolute inset-0 flex cursor-grab touch-pan-y flex-col rounded-none border border-ink bg-paper-raised p-2 pb-2.5 active:cursor-grabbing sm:p-2.5 sm:pb-3 {isDragging ||
 					isEntering
 						? 'transition-none'
 						: 'transition-all duration-350 ease-out'} {getSleeveClasses(offset)}"
 				>
 					<!-- Header Foto -->
 					<div class="mb-1.5 flex items-baseline justify-between gap-1 px-0.5 sm:mb-2 sm:gap-1.5">
-						<h2 class="truncate text-xs font-extrabold tracking-tight text-zinc-900 min-[400px]:text-sm sm:text-base">
+						<h2 class="truncate text-xs font-black tracking-[-0.02em] text-ink min-[400px]:text-sm sm:text-base">
 							{item.name}
 						</h2>
-						<span class="shrink-0 font-mono text-[9px] font-semibold text-zinc-500 sm:text-[10px]">
+						<span class="shrink-0 font-mono text-[9px] font-semibold text-ink-soft sm:text-[10px]">
 							{item.year}
 						</span>
 					</div>
@@ -524,11 +524,11 @@
 
 					<!-- Footer Foto -->
 					<div class="mt-1.5 px-0.5 sm:mt-2">
-						<p class="truncate font-mono text-[9px] text-zinc-600 sm:text-[10px]">
+						<p class="truncate font-mono text-[9px] tracking-[0.12em] text-ink-soft uppercase sm:text-[10px]">
 							{item.role}
 						</p>
 						<div
-							class="mt-1 flex items-center justify-between border-t border-dashed border-zinc-300 pt-1 font-mono text-[8px] text-zinc-500 sm:mt-1.5 sm:text-[9px]"
+							class="mt-1 flex items-center justify-between border-t border-dashed border-rule pt-1 font-mono text-[8px] tracking-[0.1em] text-ink-soft uppercase sm:mt-1.5 sm:text-[9px]"
 						>
 							<span>Geser untuk berpindah</span>
 							<span>Klik untuk detail</span>
@@ -543,7 +543,7 @@
 			<div class="project-tags-bar mt-3 flex flex-wrap items-center justify-center gap-1 sm:mt-4 sm:gap-1.5">
 				{#each currentProject.tags as tag (tag)}
 					<span
-						class="rounded-sm border border-zinc-800 bg-white px-1.5 py-0.5 font-mono text-[9px] font-medium text-zinc-800 sm:px-2 sm:text-[10px]"
+						class="rounded-none border border-rule bg-paper-raised px-1.5 py-0.5 font-mono text-[9px] tracking-[0.08em] font-medium text-ink uppercase sm:px-2 sm:text-[10px]"
 					>
 						{tag}
 					</span>
@@ -554,7 +554,7 @@
 
 	<!-- Footer Dokumen -->
 	<div
-		class="flex shrink-0 items-center justify-between border-t border-dashed border-zinc-300 pt-2 font-mono text-[11px] text-zinc-500"
+		class="flex shrink-0 items-center justify-between border-t border-dashed border-rule pt-2 font-mono text-[10px] tracking-[0.12em] text-ink-soft uppercase"
 	>
 		<span>Total: {projects.length} Proyek</span>
 		<span>{sectionNumber} / {totalSections}</span>
@@ -564,9 +564,9 @@
 <!-- Tampilan Hover Full (shadcn-svelte Dialog) — Posisi Dead-Center & Tanpa Selotip -->
 <Dialog.Root bind:open={detailOpen}>
 	<Dialog.Portal>
-		<Dialog.Overlay class="!fixed !inset-0 !z-50 bg-zinc-950/20 backdrop-blur-[2px]" />
+		<Dialog.Overlay class="!fixed !inset-0 !z-50 bg-ink/25 backdrop-blur-[2px]" />
 		<Dialog.Content
-			class="!fixed !top-1/2 !left-1/2 !z-50 !flex !w-[min(calc(100vw-2rem),360px)] !-translate-x-1/2 !-translate-y-1/2 flex-col items-center justify-center border-0 bg-transparent p-0 shadow-none sm:!max-w-[385px] [&>button]:-top-10 [&>button]:right-0 [&>button]:h-8 [&>button]:w-8 [&>button]:rounded-sm [&>button]:border [&>button]:border-zinc-100 [&>button]:bg-zinc-900 [&>button]:text-zinc-100 [&>button]:opacity-100 [&>button]:shadow-[2px_2px_0_rgba(0,0,0,0.6)] [&>button]:hover:bg-white [&>button]:hover:text-zinc-900"
+			class="!fixed !top-1/2 !left-1/2 !z-50 !flex !w-[min(calc(100vw-2rem),360px)] !-translate-x-1/2 !-translate-y-1/2 flex-col items-center justify-center border-0 bg-transparent p-0 shadow-none sm:!max-w-[385px] [&>button]:-top-10 [&>button]:right-0 [&>button]:h-8 [&>button]:w-8 [&>button]:rounded-none [&>button]:border [&>button]:border-ink [&>button]:bg-ink [&>button]:text-paper [&>button]:opacity-100 [&>button]:shadow-none [&>button]:hover:bg-paper [&>button]:hover:text-ink"
 		>
 			<Dialog.Title class="sr-only">
 				Detail Proyek {selectedProject?.name}
@@ -594,7 +594,7 @@
 							<!-- SISI DEPAN CARD -->
 							<div
 								aria-hidden={isShowingBack}
-								class="absolute inset-0 flex flex-col rounded-sm border-2 border-zinc-900 bg-white p-3.5 pb-4 shadow-[5px_6px_0_rgba(10,10,10,0.18)] [backface-visibility:hidden] sm:pb-5 {isShowingBack
+								class="absolute inset-0 flex flex-col rounded-none border border-ink bg-paper-raised p-3.5 pb-4 shadow-[4px_5px_0_rgba(20,20,20,0.14)] [backface-visibility:hidden] sm:pb-5 {isShowingBack
 									? 'pointer-events-none'
 									: 'pointer-events-auto'}"
 							>
@@ -603,23 +603,23 @@
 								<div class="mt-3 flex flex-1 flex-col justify-between px-0.5 sm:mt-3.5">
 									<div>
 										<div class="flex items-baseline justify-between gap-2">
-											<h2 class="text-lg font-extrabold tracking-tight text-zinc-900 sm:text-xl">
+											<h2 class="text-lg font-black tracking-[-0.02em] text-ink sm:text-xl">
 												{selectedProject.name}
 											</h2>
-											<span class="font-mono text-xs font-semibold text-zinc-500">
+											<span class="font-mono text-xs font-semibold text-ink-soft">
 												{selectedProject.year}
 											</span>
 										</div>
-										<p class="mt-1 font-mono text-xs text-zinc-600">
+										<p class="mt-1 font-mono text-[11px] tracking-[0.12em] text-ink-soft uppercase">
 											{selectedProject.role}
 										</p>
-										<p class="mt-1 font-mono text-[11px] text-zinc-400 sm:mt-1.5">
+										<p class="mt-1 font-mono text-[11px] text-ink-soft/70 sm:mt-1.5">
 											{selectedProject.createdAt}
 										</p>
 									</div>
 
 									<div
-										class="flex items-center justify-between border-t border-dashed border-zinc-300 pt-2 font-mono text-[10px] text-zinc-500 sm:pt-2.5"
+										class="flex items-center justify-between border-t border-dashed border-rule pt-2 font-mono text-[10px] tracking-[0.1em] text-ink-soft uppercase sm:pt-2.5"
 									>
 										<span>DEPAN FOTO</span>
 										<span>Geser untuk memutar</span>
@@ -630,38 +630,38 @@
 							<!-- SISI BELAKANG CARD (DETAIL PROYEK) -->
 							<div
 								aria-hidden={!isShowingBack}
-								class="absolute inset-0 flex [transform:rotateY(180deg)] flex-col justify-between rounded-sm border-2 border-zinc-900 bg-zinc-50 p-4 shadow-[5px_6px_0_rgba(10,10,10,0.18)] [backface-visibility:hidden] sm:p-5 {isShowingBack
+								class="absolute inset-0 flex [transform:rotateY(180deg)] flex-col justify-between rounded-none border border-ink bg-paper p-4 shadow-[4px_5px_0_rgba(20,20,20,0.14)] [backface-visibility:hidden] sm:p-5 {isShowingBack
 									? 'pointer-events-auto'
 									: 'pointer-events-none'}"
 							>
 								<div>
 									<div
-										class="flex items-center justify-between border-b border-zinc-300 pb-2 font-mono text-[10px] tracking-widest text-zinc-500"
+										class="flex items-center justify-between border-b border-rule pb-2 font-mono text-[10px] tracking-[0.18em] text-ink-soft uppercase"
 									>
 										<span>ARSIP // {sectionNumber}.{selectedIndex + 1}</span>
 									</div>
 
 									<div class="mt-2.5 sm:mt-3">
-										<h3 class="text-lg font-extrabold tracking-tight text-zinc-900 sm:text-xl">
+										<h3 class="text-lg font-black tracking-[-0.02em] text-ink sm:text-xl">
 											{selectedProject.name}
 										</h3>
-										<p class="mt-0.5 font-mono text-[11px] text-zinc-500">
+										<p class="mt-0.5 font-mono text-[10px] tracking-[0.12em] text-ink-soft uppercase">
 											{selectedProject.role} · {selectedProject.createdAt}
 										</p>
 									</div>
 
-									<p class="mt-3 text-xs leading-relaxed text-zinc-700 sm:mt-3.5 sm:text-sm">
+									<p class="mt-3 text-xs leading-relaxed text-ink-soft sm:mt-3.5 sm:text-sm">
 										{selectedProject.description}
 									</p>
 
 									<div class="mt-3.5 sm:mt-4">
-										<span class="block font-mono text-[10px] font-bold tracking-wider text-zinc-500 uppercase">
+										<span class="block font-mono text-[10px] font-bold tracking-[0.18em] text-ink-soft uppercase">
 											Tech Stack
 										</span>
 										<div class="mt-1.5 flex flex-wrap gap-1.5">
 											{#each selectedProject.tags as tag (tag)}
 												<span
-													class="rounded-sm border border-zinc-900 bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-900 shadow-[1.5px_1.5px_0px_#18181b]"
+													class="rounded-none border border-rule bg-paper-raised px-2 py-0.5 font-mono text-[10px] tracking-[0.08em] font-medium text-ink uppercase"
 												>
 													{tag}
 												</span>
@@ -670,42 +670,42 @@
 									</div>
 								</div>
 								{#if selectedProject.githubUrl}
-    								<div class="border-t border-dashed border-zinc-300 pt-3">
-    									<a
-    										href={selectedProject.githubUrl}
-    										target="_blank"
-    										rel="noopener noreferrer"
-    										class="flex w-full items-center justify-center gap-2 rounded-sm border border-zinc-900 bg-zinc-900 px-3 py-2 font-mono text-xs font-semibold tracking-wider text-white shadow-[2px_2px_0px_#71717a] transition-colors hover:bg-zinc-800"
-    									>
-    										<svg
-    											width="14"
-    											height="14"
-    											class="block h-3.5 w-3.5 shrink-0"
-    											viewBox="0 0 24 24"
-    											fill="none"
-    											stroke="currentColor"
-    											stroke-width="2"
-    											stroke-linecap="round"
-    											stroke-linejoin="round"
-    										>
-    											<path
-    												d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
-    											/>
-    											<path d="M9 18c-4.51 2-5-2-7-2" />
-    										</svg>
-										Lihat Repositori GitHub
-    									</a>
-    								</div>
+									<div class="border-t border-dashed border-rule pt-3">
+										<a
+											href={selectedProject.githubUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="flex w-full items-center justify-center gap-2 rounded-none border border-ink bg-ink px-3 py-2 font-mono text-[11px] font-semibold tracking-[0.16em] text-paper uppercase transition-colors hover:bg-ink-soft"
+										>
+											<svg
+												width="14"
+												height="14"
+												class="block h-3.5 w-3.5 shrink-0"
+												viewBox="0 0 24 24"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="2"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											>
+												<path
+													d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+												/>
+												<path d="M9 18c-4.51 2-5-2-7-2" />
+											</svg>
+											Lihat Repositori GitHub
+										</a>
+									</div>
 								{/if}
 							</div>
 						</div>
 					</div>
 
 					<div
-						class="mt-3 flex items-center gap-3 border-t border-dashed border-zinc-300 pt-2 font-mono text-[10px] text-zinc-500 sm:mt-4"
+						class="mt-3 flex items-center gap-3 border-t border-dashed border-rule pt-2 font-mono text-[10px] tracking-[0.1em] text-ink-soft uppercase sm:mt-4"
 					>
 						<span>Rotasi {normalizedAngle}°</span>
-						<span class="text-zinc-400">Geser untuk memutar · klik untuk balik</span>
+						<span class="text-ink-soft/70">Geser untuk memutar · klik untuk balik</span>
 					</div>
 				</div>
 			{/if}

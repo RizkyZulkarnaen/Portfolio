@@ -255,34 +255,37 @@
   });
 </script>
 
-<div bind:this={containerEl} class="relative flex h-full flex-col justify-between p-7 text-zinc-900">
+<div bind:this={containerEl} class="relative flex h-full flex-col justify-between p-7 text-ink">
   <div>
     <!-- Header Dokumen -->
-    <div class="flex items-center justify-between border-b border-zinc-300 pb-2 font-mono text-[11px] tracking-widest text-zinc-500 select-none">
+    <div class="flex items-center justify-between border-b border-rule pb-2 font-mono text-[11px] tracking-[0.18em] text-ink-soft uppercase select-none">
       <span>BERKAS // 03</span>
-      <span>KONTAK & KOLABORASI</span>
+      <span>KONTAK &amp; KOLABORASI</span>
     </div>
 
     <!-- Judul & Coretan Tinta -->
     <div class="mt-4 flex flex-wrap items-end justify-between gap-4 select-none">
       <div>
-        <span class="font-mono text-xs text-zinc-500">Mari Terhubung —</span>
+        <span class="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-violet-accent uppercase">
+          <span class="h-px w-6 bg-violet-accent"></span>
+          Mari Terhubung
+        </span>
         <div class="relative mt-0.5 inline-block">
-          <h1 class="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
-            Hubungi Saya
+          <h1 class="text-3xl font-black tracking-[-0.03em] text-ink sm:text-4xl">
+            Hubungi <span class="text-violet-accent">Saya</span>
           </h1>
           <svg class="mt-0.5 h-3 w-full overflow-visible" viewBox="0 0 210 12" fill="none">
             <path
               class="ink-stroke"
               d="M2 5.5C55 2.5 152 2 208 4.5"
-              stroke="#18181b"
+              stroke="#141414"
               stroke-width="2.2"
               stroke-linecap="round"
             />
             <path
               class="ink-stroke"
               d="M16 9.5C72 7.5 140 7.5 190 9"
-              stroke="#18181b"
+              stroke="#141414"
               stroke-width="1.4"
               stroke-linecap="round"
             />
@@ -299,7 +302,7 @@
             rel={item.icon === 'mail' ? undefined : 'noopener noreferrer'}
             aria-label={item.label}
             title={`${item.label} (${item.handle})`}
-            class="social-card flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-zinc-900 bg-white text-zinc-900 shadow-[2px_2px_0px_#18181b] transition-[transform,background-color,color] duration-150 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white"
+            class="social-card flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-rule bg-paper-raised text-ink transition-[background-color,border-color,color] duration-150 hover:border-ink hover:bg-ink hover:text-paper"
           >
             {#if item.icon === 'github'}
               <svg width="16" height="16" class="block h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -325,14 +328,14 @@
 
     <!-- Sub-header Form dengan Panah Coretan -->
     <div class="mt-4 flex items-center gap-2 select-none">
-      <span class="font-mono text-xs font-bold uppercase tracking-wider text-zinc-900">
+      <span class="font-mono text-[10px] font-bold tracking-[0.18em] text-ink uppercase">
         Formulir Pesan Langsung
       </span>
       <svg class="h-5 w-10 overflow-visible" viewBox="0 0 42 20" fill="none">
         <path
           class="ink-stroke"
           d="M2 12C14 5 26 6 36 14M36 14L30 15M36 14L35 8"
-          stroke="#18181b"
+          stroke="#7c3aed"
           stroke-width="1.6"
           stroke-linecap="round"
           stroke-linejoin="round"
@@ -346,7 +349,7 @@
 
       <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         <div class="form-item space-y-1">
-          <Label for="contact-name" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-700">
+          <Label for="contact-name" class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft">
             Nama
           </Label>
           <Input
@@ -356,12 +359,12 @@
             required
             bind:value={name}
             placeholder="Nama kamu"
-            class="h-8.5 rounded-sm border-zinc-900 bg-white text-xs text-zinc-900 shadow-[2px_2px_0px_#18181b] placeholder:text-zinc-400 focus-visible:ring-1 focus-visible:ring-zinc-900 focus-visible:ring-offset-0"
+            class="h-8.5 rounded-none border-rule bg-paper-raised text-xs text-ink placeholder:text-ink-soft/60 focus-visible:border-ink focus-visible:ring-1 focus-visible:ring-ink focus-visible:ring-offset-0"
           />
         </div>
 
         <div class="form-item space-y-1">
-          <Label for="contact-email" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-700">
+          <Label for="contact-email" class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft">
             Email
           </Label>
           <Input
@@ -371,13 +374,13 @@
             required
             bind:value={email}
             placeholder="nama@email.com"
-            class="h-8.5 rounded-sm border-zinc-900 bg-white text-xs text-zinc-900 shadow-[2px_2px_0px_#18181b] placeholder:text-zinc-400 focus-visible:ring-1 focus-visible:ring-zinc-900 focus-visible:ring-offset-0"
+            class="h-8.5 rounded-none border-rule bg-paper-raised text-xs text-ink placeholder:text-ink-soft/60 focus-visible:border-ink focus-visible:ring-1 focus-visible:ring-ink focus-visible:ring-offset-0"
           />
         </div>
       </div>
 
       <div class="form-item space-y-1">
-        <Label for="contact-message" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-700">
+        <Label for="contact-message" class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft">
           Pesan
         </Label>
         <Textarea
@@ -387,21 +390,21 @@
           rows={2}
           bind:value={message}
           placeholder="Ceritakan singkat proyek atau topik yang ingin didiskusikan..."
-          class="min-h-16.5 resize-none rounded-sm border-zinc-900 bg-white text-xs text-zinc-900 shadow-[2px_2px_0px_#18181b] placeholder:text-zinc-400 focus-visible:ring-1 focus-visible:ring-zinc-900 focus-visible:ring-offset-0"
+          class="min-h-16.5 resize-none rounded-none border-rule bg-paper-raised text-xs text-ink placeholder:text-ink-soft/60 focus-visible:border-ink focus-visible:ring-1 focus-visible:ring-ink focus-visible:ring-offset-0"
         />
       </div>
 
       <!-- Baris Captcha Ringkas & Tombol Kirim -->
       <div class="form-item flex flex-wrap items-center justify-between gap-2.5 pt-0.5">
         <!-- Kontainer pembatas dimensi hasil scale 0.75 (304x78 -> 228x59) -->
-        <div class="relative h-18 w-60 shrink-0 overflow-hidden rounded-sm">
+        <div class="relative h-18 w-60 shrink-0 overflow-hidden rounded-none">
           <div bind:this={captchaEl} class="origin-top-left scale-[0.75]"></div>
         </div>
 
         <Button
           type="submit"
           disabled={status === 'submitting'}
-          class="h-9 shrink-0 cursor-pointer rounded-sm border border-zinc-900 bg-zinc-900 px-4 font-mono text-xs font-semibold tracking-wider text-white shadow-[2px_2px_0px_#71717a] transition-all hover:translate-x-px hover:translate-y-px hover:bg-zinc-800 hover:shadow-[1px_1px_0px_#18181b] disabled:opacity-60"
+          class="h-9 shrink-0 cursor-pointer rounded-none border border-ink bg-ink px-4 font-mono text-[11px] font-semibold tracking-[0.16em] text-paper uppercase transition-colors hover:bg-ink-soft disabled:opacity-60"
         >
           {#if status === 'submitting'}
             Mengirim...
@@ -420,14 +423,14 @@
       {#if status === 'success' || status === 'error'}
         <div
           bind:this={statusBannerEl}
-          class="flex items-center gap-2 rounded-sm border border-zinc-900 bg-zinc-50 px-2.5 py-1 font-mono text-[11px] text-zinc-900 shadow-[2px_2px_0px_#18181b]"
+          class="flex items-center gap-2 rounded-none border border-ink bg-paper-raised px-2.5 py-1 font-mono text-[11px] text-ink"
         >
           {#if status === 'success'}
             <svg width="14" height="14" class="block h-3.5 w-3.5 shrink-0 overflow-visible" viewBox="0 0 16 16" fill="none">
               <path
                 class="stamp-stroke"
                 d="M2.5 8.5L6.5 12.5L13.5 4"
-                stroke="#18181b"
+                stroke="#7c3aed"
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -443,7 +446,7 @@
   </div>
 
   <!-- Footer Coretan Tipis -->
-  <div class="mt-2 flex items-center justify-between border-t border-dashed border-zinc-300 pt-2.5 font-mono text-[11px] text-zinc-500 select-none">
+  <div class="mt-2 flex items-center justify-between border-t border-dashed border-rule pt-2.5 font-mono text-[10px] tracking-[0.12em] text-ink-soft uppercase select-none">
     <span>Respon: Maks. 1x24 Jam</span>
     <span>03 / 03</span>
   </div>
